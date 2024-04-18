@@ -33,7 +33,7 @@ ATT(App Tracking Transparency) 앱 추적 투명성 프레임워크를 사용하
 - String mcKey (발급받은 mcKey)
 - String userID (매체에서 가입한 사용자의 ID)</pre>
 
-<pre>import StampSDK
+<pre>import StampSDKBF
 
 private lazy var stampSDK = StampSDK(delegate: self)
 
