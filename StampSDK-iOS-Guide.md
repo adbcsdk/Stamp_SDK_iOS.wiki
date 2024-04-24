@@ -24,29 +24,21 @@ ATT(App Tracking Transparency) 앱 추적 투명성 프레임워크를 사용하
 
 # StampSDK 사용법
 
-### SDK 초기화
+### Stamp 실행
 
-앱 실행 시 아래의 코드를 1회 호출하여 SDK 를 초기화합니다.
+스탬프 호출 시 아래의 코드를 호출하여 SDK 를 초기화 및 스탬프 화면을 표시합니다.
 
 <pre>@ Params
 - String mKey (발급받은 mKey)
 - String mcKey (발급받은 mcKey)
 - String userID (매체에서 가입한 사용자의 ID)</pre>
 
-<pre>import StampSDKBF
+<pre>import StampSDK
 
-private lazy var stampSDK = StampSDK(delegate: self)
+private lazy var stampSDK = StampSDK()
 
-stampSDK.initialize(mkey: "mkey", mckey: "mckey", userID: "userID")
-
-extension ViewController: StampSDKDelegate {
-    func StampSDKInitializeDidEnd(result: Bool, message: String) {
-       //성공 실패 결과값과 메세지
+stampSDK.initialize(mkey: "mkey", mckey: "mckey", userID: "userID", completion: { result, msg in
+    if(result) {
+        stampSDK.show(on: self)
     }
-}</pre>
-
-### Stamp 실행
-
-필요한 시점에 호출하여 Stamp 페이지를 노출합니다.
-
-<pre>stampSDK.show(on: self)</pre>
+})</pre>
