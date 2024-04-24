@@ -37,8 +37,8 @@ ATT(App Tracking Transparency) 앱 추적 투명성 프레임워크를 사용하
 
 private lazy var stampSDK = StampSDK()
 
-stampSDK.initialize(mkey: "mkey", mckey: "mckey", userID: "userID", completion: { result, msg in
+stampSDK.initialize(mkey: "mkey", mckey: "mckey", userID: "userID") { result, msg in
     if(result) {
-        stampSDK.show(on: self)
+        self.stampSDK.show(on: self)
     }
-})</pre>
+}</pre>
